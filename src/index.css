@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 22px; /* Bumps root scaling by 37.5% from browser default 16px to ensure total legibility */
+  }
+  
+  body {
+    @apply bg-cyber-bg text-brand-primary antialiased font-sans selection:bg-brand-action/30 selection:text-white;
+    min-height: 100vh;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Geist', -apple-system, sans-serif;
+    @apply tracking-tight text-brand-primary;
+  }
+}
+
+/* Premium Light Surface Panel & Card styles */
+.glass-panel {
+  background-color: #FFFFFF; /* Surface */
+  border: 1px solid #E4E7EC; /* Border */
+  box-shadow: 0 1px 3px 0 rgba(16, 24, 40, 0.05);
+}
+
+.glass-card {
+  background-color: #F7F8FA; /* Secondary Surface */
+  border: 1px solid #E4E7EC; /* Border */
+  box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.02);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background-color: #F2F4F7; /* Slightly darker gray hover */
+  border-color: #D0D5DD;
+  box-shadow: 0 4px 8px -2px rgba(16, 24, 40, 0.05);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tooltipFade {
+  from { opacity: 0; transform: translate(-50%, 4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.animate-tooltipFade {
+  animation: tooltipFade 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.fade-bottom-mask {
+  mask-image: linear-gradient(to bottom, black 65%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 95%);
+}
+
+/* Remap absolute pixel-based utilities to use rems so they scale with root font-size */
+@layer utilities {
+  .text-\[8px\] {
+    font-size: 0.55rem !important; /* ~11px legibility range at 20px root */
+  }
+  .text-\[9px\] {
+    font-size: 0.6rem !important;  /* ~12px legibility range at 20px root */
+  }
+  .text-\[10px\] {
+    font-size: 0.65rem !important; /* ~13px legibility range at 20px root */
+  }
+  .text-\[11px\] {
+    font-size: 0.725rem !important; /* ~14.5px legibility range at 20px root */
+  }
+}
+
