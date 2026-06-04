@@ -6,7 +6,7 @@
 
 @layer base {
   html {
-    font-size: 22px; /* Bumps root scaling by 37.5% from browser default 16px to ensure total legibility */
+    font-size: 18px; /* Balanced layout scaling to prevent zoomed-in feel while preserving legibility */
   }
   
   body {
